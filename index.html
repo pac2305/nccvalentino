@@ -4,23 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NCC Valentino | Taxi e Noleggio Con Conducente Valsusa</title>
-  <meta name="description" content="Taxi e NCC 24/24h in Valsusa, Val Sangone, Torino e tutta Italia. Van 8 posti e auto 4 posti per aeroporti, aziende ed eventi. Chiama il 349 946 6093.">
+  <meta name="description" content="Taxi e NCC 24/24h in Valsusa, Sestriere, Torino Caselle, Milano Malpensa e tutta Italia. Van 8 posti e auto 4 posti. Chiama il 349 946 6093.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0e1216">
+  <link rel="alternate" hreflang="it" href="./">
+  <link rel="alternate" hreflang="en" href="en/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" as="image" href="assets/hero-fog.jpg" fetchpriority="high">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_GB">
   <meta property="og:site_name" content="NCC Valentino">
   <meta property="og:title" content="NCC Valentino — Taxi e Noleggio Con Conducente">
-  <meta property="og:description" content="Trasferimenti 24/24h per privati e aziende in Valsusa, Val Sangone, Torino e tutta Italia. Van 8 posti e auto 4 posti.">
+  <meta property="og:description" content="Trasferimenti 24/24h per privati e aziende in Valsusa, Sestriere, Torino Caselle, Milano Malpensa e tutta Italia. Van 8 posti e auto 4 posti.">
   <meta property="og:image" content="assets/gallery-02.jpg">
   <meta property="og:image:width" content="900">
   <meta property="og:image:height" content="506">
   <meta property="og:image:alt" content="Veicolo NCC Valentino in servizio">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="NCC Valentino — Taxi e Noleggio Con Conducente">
-  <meta name="twitter:description" content="Trasferimenti 24/24h in Valsusa, Val Sangone, Torino e tutta Italia. Van 8 posti e auto 4 posti.">
+  <meta name="twitter:description" content="Trasferimenti 24/24h in Valsusa, Sestriere, Torino Caselle, Milano Malpensa e tutta Italia. Van 8 posti e auto 4 posti.">
   <meta name="twitter:image" content="assets/gallery-02.jpg">
   <script type="application/ld+json">
   {
@@ -33,6 +36,7 @@
     "email": "nccvalentino@gmail.com",
     "areaServed": [
       { "@type": "Place", "name": "Val di Susa (Valsusa)" },
+      { "@type": "Place", "name": "Sestriere" },
       { "@type": "Place", "name": "Val Sangone" },
       { "@type": "AdministrativeArea", "name": "Provincia di Torino" },
       { "@type": "Country", "name": "Italia" }
@@ -54,7 +58,7 @@
         "@type": "ContactPoint",
         "telephone": "+393499466093",
         "contactType": "reservations",
-        "availableLanguage": ["it"],
+        "availableLanguage": ["it", "en"],
         "hoursAvailable": {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -86,7 +90,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-asset-prefix="">
   <a class="skip-link" href="#main">Salta al contenuto principale</a>
   <header class="site-header" id="top">
     <div class="container header-inner">
@@ -110,6 +114,10 @@
       </nav>
 
       <div class="header-actions">
+        <div class="lang-switch" aria-label="Lingua">
+          <a href="./" aria-current="true" lang="it">IT</a>
+          <a href="en/" lang="en" hreflang="en">EN</a>
+        </div>
         <a class="btn btn-primary btn-sm" href="tel:+393499466093" aria-label="Chiama 349 946 6093">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
@@ -134,7 +142,7 @@
       <div class="container hero-content">
         <h1 id="hero-title">Servizio taxi e NCC in Valsusa e in tutta Italia.</h1>
         <p class="hero-lead">
-          Giovanni Valentino accompagna privati e aziende 24 ore su 24 con van da 8 posti e autovettura da 4 posti. Trasferimenti da Valsusa e Sestriere per Torino Caselle, Milano Malpensa e qualsiasi destinazione nazionale o internazionale.
+          Contatto diretto con Giovanni Valentino, 24/24h. Trasferimenti da Valsusa e Sestriere per Torino Caselle, Milano Malpensa e destinazioni nazionali o internazionali.
         </p>
 
         <div class="hero-actions">
@@ -260,9 +268,16 @@
             </p>
           </div>
           <div class="fleet-summary">
-            <span><strong>Van 8 posti</strong> — gruppi, famiglie, bagagli</span>
+            <span><strong>Van 8 posti (Hyundai Staria)</strong> — gruppi, famiglie, sci e bagagli</span>
             <span><strong>Auto 4 posti</strong> — corse individuali e business</span>
           </div>
+        </div>
+
+        <div class="turntable-meta-top">
+          <a class="turntable-skip" href="#contatti">
+            <span>Salta alla prenotazione</span>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
 
         <div class="turntable-scroll" id="turntableScroll">
@@ -274,7 +289,7 @@
                 height="576"
                 tabindex="0"
                 role="img"
-                aria-label="Vista a 360 gradi del van Hyundai Staria 8 posti di NCC Valentino: scorri la pagina o usa i tasti freccia sinistra e destra per ruotare il veicolo."
+                aria-label="Vista a 360 gradi del van Hyundai Staria 8 posti di NCC Valentino: scorri, trascina orizzontalmente o usa i tasti freccia sinistra e destra per ruotare il veicolo."
               ></canvas>
               <noscript>
                 <img src="assets/turntable/frame-001.webp" alt="Van Hyundai Staria 8 posti di NCC Valentino, vista frontale">
@@ -286,9 +301,25 @@
               <div class="turntable-track" aria-hidden="true">
                 <span class="turntable-progress" id="turntableProgress"></span>
               </div>
-              <span class="turntable-hint" id="turntableHint">Scorri per ruotare a 360°</span>
+              <span class="turntable-hint" id="turntableHint">Scorri o trascina per ruotare a 360°</span>
+              <span class="sr-only" id="turntableLive" aria-live="polite"></span>
             </div>
           </div>
+        </div>
+
+        <div class="fleet-gallery" aria-label="Foto esterne del van Hyundai Staria">
+          <figure class="fleet-photo">
+            <img src="assets/gallery-02.jpg" alt="Hyundai Staria 8 posti di NCC Valentino in servizio serale" width="900" height="506" loading="lazy">
+            <figcaption>Hyundai Staria 8 posti · Servizio serale</figcaption>
+          </figure>
+          <figure class="fleet-photo">
+            <img src="assets/gallery-03.jpg" alt="Vista posteriore tre quarti del van Hyundai Staria" width="900" height="506" loading="lazy">
+            <figcaption>Accesso ampio · Gruppi e bagagli</figcaption>
+          </figure>
+          <figure class="fleet-photo">
+            <img src="assets/gallery-04.jpg" alt="Vista laterale del van Hyundai Staria 8 posti" width="900" height="506" loading="lazy">
+            <figcaption>Passo lungo · Comfort su lunghe tratte</figcaption>
+          </figure>
         </div>
 
         <div class="coverage-bar" aria-label="Aree coperte">
@@ -307,24 +338,24 @@
     <section class="section advantages" id="vantaggi" aria-labelledby="vantaggi-title">
       <div class="container">
         <div class="advantages-head">
-          <h2 id="vantaggi-title">Noleggio Con Conducente: un valore aggiunto</h2>
+          <h2 id="vantaggi-title">Perché scegliere NCC Valentino</h2>
           <p class="section-intro">
-            A differenza del servizio taxi tradizionale, l'NCC consente di programmare il viaggio senza sorprese e con la massima libertà operativa.
+            Nessun call center, nessuna app intermediaria: organizzi ogni dettaglio direttamente con chi guiderà il tuo trasferimento.
           </p>
         </div>
 
         <div class="advantages-grid">
           <div class="advantage-col">
-            <h3>Personalizzazione</h3>
-            <p>Il servizio viene concordato in ogni dettaglio direttamente con il cliente: data, orario di partenza, percorso e tariffa chiara fin dalla prenotazione.</p>
+            <h3>Tariffa e percorso chiari</h3>
+            <p>Orario, itinerario e preventivo vengono concordati prima della partenza, senza tassametro né sorprese all'arrivo in valle o in aeroporto.</p>
           </div>
           <div class="advantage-col">
-            <h3>Flessibilità</h3>
-            <p>Possibilità di organizzare trasferimenti singoli o multi-tappa su tutto il territorio nazionale e internazionale, sia di giorno che di notte.</p>
+            <h3>Linea diretta 24/24h</h3>
+            <p>Parli sempre direttamente con Giovanni Valentino per partenze notturne, arrivi in aeroporto, modifiche di programma o tratte urgenti.</p>
           </div>
           <div class="advantage-col">
-            <h3>Comfort e professionalità</h3>
-            <p>Veicoli confortevoli e curati, guidati da un autista esperto per un'esperienza di viaggio puntuale, discreta e rilassante.</p>
+            <h3>Valle, Italia ed estero</h3>
+            <p>Copertura completa tra Valsusa, Sestriere, Val Sangone, aeroporti del Nord Italia e trasferimenti nazionali o internazionali.</p>
           </div>
         </div>
       </div>
@@ -367,51 +398,110 @@
 
         <form class="booking-form" id="bookingForm" aria-label="Richiesta informazioni o prenotazione" novalidate>
           <h3>Richiesta rapida</h3>
-          <p class="form-note">Compila i dettagli del viaggio: apriremo il messaggio già pronto su WhatsApp o nella tua e-mail.</p>
+          <p class="form-note">Compila i campi obbligatori (<span class="field-req" aria-hidden="true">*</span>): apriremo il messaggio già pronto su WhatsApp o e-mail.</p>
+
+          <ol class="booking-steps" aria-label="Come funziona">
+            <li><strong>1. Richiesta</strong>Invia tratta, data e passeggeri.</li>
+            <li><strong>2. Conferma</strong>Concordiamo percorso e tariffa.</li>
+            <li><strong>3. Partenza</strong>Ti aspettiamo all'orario fissato.</li>
+          </ol>
+
+          <div class="route-chips" aria-label="Tratte rapide">
+            <button type="button" class="route-chip" data-from="Sestriere" data-to="Torino Caselle (TRN)">Sestriere ↔ Caselle</button>
+            <button type="button" class="route-chip" data-from="Valsusa" data-to="Milano Malpensa (MXP)">Valsusa ↔ Malpensa</button>
+            <button type="button" class="route-chip" data-from="Susa, Valsusa" data-to="Torino Porta Nuova">Susa ↔ Torino</button>
+          </div>
+
+          <datalist id="routeSuggestions">
+            <option value="Sestriere"></option>
+            <option value="Torino Caselle (TRN)"></option>
+            <option value="Milano Malpensa (MXP)"></option>
+            <option value="Susa, Valsusa"></option>
+            <option value="Oulx"></option>
+            <option value="Bardonecchia"></option>
+            <option value="Torino Porta Nuova"></option>
+          </datalist>
+
+          <div class="field">
+            <label for="nome">Nome <span class="field-req" aria-hidden="true">*</span></label>
+            <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Es. Marco Rossi" required aria-describedby="err-nome">
+            <span class="field-error" id="err-nome"></span>
+          </div>
 
           <div class="field-row">
             <div class="field">
-              <label for="nome">Nome</label>
-              <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Es. Marco Rossi" required>
-            </div>
-            <div class="field">
               <label for="passeggeri">Passeggeri</label>
               <select id="passeggeri" name="passeggeri">
-                <option value="1-4 (Auto 4 posti)">1–4 persone (Auto 4 posti)</option>
-                <option value="5-8 (Van 8 posti)">5–8 persone (Van 8 posti)</option>
+                <option value="1">1 passeggero</option>
+                <option value="2">2 passeggeri</option>
+                <option value="3">3 passeggeri</option>
+                <option value="4">4 passeggeri</option>
+                <option value="5">5 passeggeri</option>
+                <option value="6">6 passeggeri</option>
+                <option value="7">7 passeggeri</option>
+                <option value="8">8 passeggeri</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="mezzo">Mezzo preferito</label>
+              <select id="mezzo" name="mezzo">
+                <option value="Consigliami tu">Consigliami tu</option>
+                <option value="Auto 4 posti">Auto 4 posti</option>
+                <option value="Van 8 posti (Hyundai Staria)">Van 8 posti (Hyundai Staria)</option>
               </select>
             </div>
           </div>
 
-          <div class="field">
-            <label for="partenza">Partenza</label>
-            <input type="text" id="partenza" name="partenza" placeholder="Es. Susa, Valsusa" required>
+          <div class="field field-check">
+            <input type="checkbox" id="bagagli" name="bagagli">
+            <label for="bagagli">Bagagli voluminosi o attrezzatura da sci</label>
           </div>
 
           <div class="field">
-            <label for="destinazione">Destinazione</label>
-            <input type="text" id="destinazione" name="destinazione" placeholder="Es. Aeroporto Torino Caselle" required>
+            <label for="partenza">Partenza <span class="field-req" aria-hidden="true">*</span></label>
+            <input type="text" id="partenza" name="partenza" list="routeSuggestions" placeholder="Es. Susa, Valsusa" required aria-describedby="err-partenza">
+            <span class="field-error" id="err-partenza"></span>
+          </div>
+
+          <div class="field">
+            <label for="destinazione">Destinazione <span class="field-req" aria-hidden="true">*</span></label>
+            <input type="text" id="destinazione" name="destinazione" list="routeSuggestions" placeholder="Es. Torino Caselle (TRN)" required aria-describedby="err-destinazione">
+            <span class="field-error" id="err-destinazione"></span>
           </div>
 
           <div class="field-row">
             <div class="field">
               <label for="data">Data</label>
-              <input type="date" id="data" name="data">
+              <input type="date" id="data" name="data" aria-describedby="err-data">
+              <span class="field-error" id="err-data"></span>
             </div>
             <div class="field">
               <label for="ora">Orario indicativo</label>
-              <input type="time" id="ora" name="ora">
+              <input type="time" id="ora" name="ora" aria-describedby="err-ora">
+              <span class="field-error" id="err-ora"></span>
             </div>
           </div>
 
           <div class="field">
-            <label for="note">Note (bagagli, volo, visita medica, andata/ritorno)</label>
+            <label for="note">Note (volo, visita medica, andata/ritorno)</label>
             <textarea id="note" name="note" rows="3" placeholder="Indica eventuali esigenze particolari..."></textarea>
           </div>
 
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary" data-channel="whatsapp">Invia su WhatsApp</button>
-            <button type="button" class="btn btn-outline-dark" id="sendEmailBtn">Invia via e-mail</button>
+            <button type="submit" class="btn btn-primary" data-channel="whatsapp">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>Invia su WhatsApp</span>
+            </button>
+            <button type="button" class="btn btn-outline-dark" id="sendEmailBtn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-10 6L2 7"/>
+              </svg>
+              <span>Invia via e-mail</span>
+            </button>
+            <button type="button" class="form-reset" id="resetFormBtn">Azzera campi</button>
           </div>
           <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
         </form>
@@ -427,9 +517,25 @@
       <div class="footer-links">
         <a href="tel:+393499466093">349 946 6093</a>
         <a href="mailto:nccvalentino@gmail.com">nccvalentino@gmail.com</a>
+        <a href="en/" lang="en" hreflang="en">English</a>
       </div>
     </div>
   </footer>
+
+  <div class="mobile-cta-bar" aria-label="Contatto rapido">
+    <a class="btn btn-primary" href="tel:+393499466093">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>Chiama 24h</span>
+    </a>
+    <a class="btn btn-outline-light" href="https://wa.me/393499466093?text=Buongiorno%2C%20vorrei%20informazioni%20per%20un%20trasferimento%20NCC." target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
 
   <script src="script.js" defer></script>
 </body>

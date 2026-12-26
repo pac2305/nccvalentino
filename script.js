@@ -1,4 +1,90 @@
 (() => {
+  const isEn = document.documentElement.lang.toLowerCase().startsWith("en");
+  const assetPrefix = document.body.dataset.assetPrefix || "";
+  const DRAFT_KEY = isEn ? "ncc_valentino_draft_en" : "ncc_valentino_draft_it";
+
+  const i18n = isEn
+    ? {
+        openMenu: "Open menu",
+        closeMenu: "Close menu",
+        sides: ["Front", "Driver side", "Rear", "Passenger side"],
+        hintDefault: "Scroll or drag to rotate 360°",
+        hintReduced: "Use ← → or drag to rotate",
+        hintLoading: (pct) => `Loading 360° view… ${pct}%`,
+        requiredLabels: {
+          nome: "Name",
+          partenza: "Pick-up",
+          destinazione: "Destination",
+        },
+        fieldRequired: (label) => `Enter ${label}.`,
+        pastDate: "Choose today or a future date.",
+        pastTime: "Choose a future time for today.",
+        missingSummary: (items) => `Please complete required fields: ${items.join(", ")}.`,
+        dateErrorSummary: "Check the date and time fields.",
+        draftReset: "Fields cleared.",
+        copyBtn: "Copy message",
+        copiedBtn: "Message copied",
+        copyFailBtn: "Select and copy below",
+        msgTitle: "NCC Valentino transfer request",
+        msgName: "Name",
+        msgPassengers: "Passengers",
+        msgVehicle: "Vehicle",
+        msgLuggage: "Bulky luggage / skis",
+        msgLuggageYes: "Yes",
+        msgFrom: "Pick-up",
+        msgTo: "Destination",
+        msgDate: "Date",
+        msgTime: "Time",
+        msgNotes: "Notes",
+        waReady:
+          "WhatsApp opened with your pre-filled request. If it did not open, use the link below or copy the message. Your booking is not confirmed until Giovanni replies.",
+        waLink: "Open WhatsApp",
+        mailSubject: "NCC Valentino transfer request",
+        mailReady:
+          "Request ready for your email client. If it did not open, use the link below or copy the message. Your booking is not confirmed until Giovanni replies.",
+        mailLink: "Open email client",
+      }
+    : {
+        openMenu: "Apri menu",
+        closeMenu: "Chiudi menu",
+        sides: ["Fronte", "Lato guida", "Retro", "Lato passeggero"],
+        hintDefault: "Scorri o trascina per ruotare a 360°",
+        hintReduced: "Usa ← → o trascina per ruotare",
+        hintLoading: (pct) => `Caricamento vista 360°… ${pct}%`,
+        requiredLabels: {
+          nome: "Nome",
+          partenza: "Partenza",
+          destinazione: "Destinazione",
+        },
+        fieldRequired: (label) => `Inserisci ${label}.`,
+        pastDate: "Scegli la data di oggi o una futura.",
+        pastTime: "Per oggi indica un orario futuro.",
+        missingSummary: (items) => `Compila i campi obbligatori: ${items.join(", ")}.`,
+        dateErrorSummary: "Controlla data e orario indicati.",
+        draftReset: "Campi azzerati.",
+        copyBtn: "Copia messaggio",
+        copiedBtn: "Messaggio copiato",
+        copyFailBtn: "Seleziona e copia qui sotto",
+        msgTitle: "Richiesta trasferimento NCC Valentino",
+        msgName: "Nome",
+        msgPassengers: "Passeggeri",
+        msgVehicle: "Mezzo",
+        msgLuggage: "Bagagli voluminosi / sci",
+        msgLuggageYes: "Sì",
+        msgFrom: "Partenza",
+        msgTo: "Destinazione",
+        msgDate: "Data",
+        msgTime: "Orario",
+        msgNotes: "Note",
+        waReady:
+          "Richiesta pronta su WhatsApp. Se la scheda non si apre, usa il link qui sotto o copia il messaggio. La prenotazione non è confermata finché Giovanni non risponde.",
+        waLink: "Apri WhatsApp",
+        mailSubject: "Richiesta trasferimento NCC Valentino",
+        mailReady:
+          "Richiesta pronta per il tuo client e-mail. Se non si apre, usa il link qui sotto o copia il messaggio. La prenotazione non è confermata finché Giovanni non risponde.",
+        mailLink: "Apri client e-mail",
+      };
+
   // Mobile menu toggle
   const navToggle = document.getElementById("navToggle");
   const siteNav = document.getElementById("siteNav");
@@ -8,14 +94,14 @@
       if (!siteNav.classList.contains("is-open")) return;
       siteNav.classList.remove("is-open");
       navToggle.setAttribute("aria-expanded", "false");
-      navToggle.setAttribute("aria-label", "Apri menu");
+      navToggle.setAttribute("aria-label", i18n.openMenu);
       if (returnFocus) navToggle.focus();
     };
 
     navToggle.addEventListener("click", () => {
       const open = siteNav.classList.toggle("is-open");
       navToggle.setAttribute("aria-expanded", String(open));
-      navToggle.setAttribute("aria-label", open ? "Chiudi menu" : "Apri menu");
+      navToggle.setAttribute("aria-label", open ? i18n.closeMenu : i18n.openMenu);
     });
 
     siteNav.querySelectorAll("a").forEach((link) => {
@@ -35,39 +121,85 @@
         closeNav(false);
       }
     });
+
+    const desktopMq = window.matchMedia("(min-width: 721px)");
+    const onDesktopChange = (e) => {
+      if (e.matches) closeNav(false);
+    };
+    if (desktopMq.addEventListener) desktopMq.addEventListener("change", onDesktopChange);
   }
 
-  // 360° scroll-driven vehicle turntable
+  // Active nav scroll spy
+  if (siteNav && "IntersectionObserver" in window) {
+    const navLinks = Array.from(siteNav.querySelectorAll('a[href^="#"]'));
+    const sections = navLinks
+      .map((a) => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+
+    if (sections.length) {
+      const setActive = (id) => {
+        navLinks.forEach((link) => {
+          if (link.getAttribute("href") === `#${id}`) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      };
+
+      const spy = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          if (visible[0]?.target?.id) setActive(visible[0].target.id);
+        },
+        { rootMargin: "-35% 0px -55% 0px", threshold: [0, 0.2, 0.5] }
+      );
+      sections.forEach((sec) => spy.observe(sec));
+    }
+  }
+
+  // 360° scroll & drag vehicle turntable
   const turntableScroll = document.getElementById("turntableScroll");
+  const turntableSticky = turntableScroll?.querySelector(".turntable-sticky");
   const turntableCanvas = document.getElementById("turntableCanvas");
   const turntableAngle = document.getElementById("turntableAngle");
   const turntableProgress = document.getElementById("turntableProgress");
   const turntableHint = document.getElementById("turntableHint");
+  const turntableLive = document.getElementById("turntableLive");
 
   if (turntableScroll && turntableCanvas) {
     const ctx = turntableCanvas.getContext("2d");
     const totalFrames = 71;
     const frameSrc = (i) =>
-      `assets/turntable/frame-${String(i + 1).padStart(3, "0")}.webp`;
+      `${assetPrefix}assets/turntable/frame-${String(i + 1).padStart(3, "0")}.webp`;
     const frames = new Array(totalFrames);
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reducedMotion = reducedMotionMq.matches;
     let currentFrame = -1;
     let desiredFrame = 0;
     let ticking = false;
-    let preloadedAll = false;
+    let preloadStarted = false;
+    let loadedCount = 0;
+    let failedCount = 0;
+    let liveTimer = null;
+    let dragging = false;
+    let dragStartX = 0;
+    let dragStartFrame = 0;
 
     const labelForDegrees = (deg) => {
       const normalized = ((deg % 360) + 360) % 360;
-      if (normalized < 45 || normalized >= 315) return "Fronte";
-      if (normalized < 135) return "Lato guida";
-      if (normalized < 225) return "Retro";
-      return "Lato passeggero";
+      if (normalized < 45 || normalized >= 315) return i18n.sides[0];
+      if (normalized < 135) return i18n.sides[1];
+      if (normalized < 225) return i18n.sides[2];
+      return i18n.sides[3];
     };
 
     const drawFrame = (index) => {
       const clamped = Math.max(0, Math.min(totalFrames - 1, index));
       const img = frames[clamped];
-      if (!img || !img.complete || img.naturalWidth === 0) return;
+      if (!img || !img.complete || img.naturalWidth === 0) return false;
 
       const cw = turntableCanvas.width;
       const ch = turntableCanvas.height;
@@ -78,64 +210,126 @@
       const dh = ih * scale;
       ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
       currentFrame = clamped;
+      return true;
     };
 
-    const updateHud = (progress) => {
+    const announceAngle = (text) => {
+      if (!turntableLive) return;
+      clearTimeout(liveTimer);
+      liveTimer = setTimeout(() => {
+        turntableLive.textContent = text;
+      }, 180);
+    };
+
+    const updateHud = (progress, announce = false) => {
       const degrees = Math.round(progress * 360);
+      const label = `${degrees}° · ${labelForDegrees(degrees)}`;
       if (turntableProgress) {
         turntableProgress.style.transform = `scaleX(${progress.toFixed(4)})`;
       }
       if (turntableAngle) {
-        turntableAngle.textContent = `${degrees}° · ${labelForDegrees(degrees)}`;
+        turntableAngle.textContent = label;
+      }
+      if (announce) announceAngle(label);
+    };
+
+    const updateHint = () => {
+      if (!turntableHint) return;
+      const done = loadedCount + failedCount;
+      if (preloadStarted && done < totalFrames && loadedCount > 0) {
+        const pct = Math.round((done / totalFrames) * 100);
+        turntableHint.textContent = i18n.hintLoading(pct);
+      } else {
+        turntableHint.textContent = reducedMotion ? i18n.hintReduced : i18n.hintDefault;
       }
     };
 
-    const loadFrame = (i) => {
-      if (frames[i]) return;
+    const loadFrame = (i, onDone) => {
+      if (frames[i]) {
+        onDone?.();
+        return;
+      }
       const img = new Image();
       img.decoding = "async";
-      img.src = frameSrc(i);
+      frames[i] = img;
+
       img.onload = () => {
+        loadedCount++;
         if (i === desiredFrame || (i === 0 && currentFrame === -1)) {
           drawFrame(i);
           if (i === 0 && !reducedMotion) updateFromScroll();
         }
+        updateHint();
+        onDone?.();
       };
-      frames[i] = img;
+
+      img.onerror = () => {
+        failedCount++;
+        frames[i] = null;
+        updateHint();
+        onDone?.();
+      };
+
+      img.src = frameSrc(i);
     };
 
+    // Prioritized stride preload with concurrency cap of 6
     const preloadRest = () => {
-      if (preloadedAll) return;
-      preloadedAll = true;
-      for (let i = 1; i < totalFrames; i++) {
-        loadFrame(i);
+      if (preloadStarted) return;
+      preloadStarted = true;
+
+      const queue = [];
+      const seen = new Set([0]);
+      for (let step of [8, 4, 2, 1]) {
+        for (let i = step; i < totalFrames; i += step) {
+          if (!seen.has(i)) {
+            seen.add(i);
+            queue.push(i);
+          }
+        }
       }
+
+      let cursor = 0;
+      const maxConcurrent = 6;
+      const pump = () => {
+        if (cursor >= queue.length) return;
+        const idx = queue[cursor++];
+        loadFrame(idx, pump);
+      };
+
+      for (let c = 0; c < maxConcurrent; c++) pump();
     };
 
-    const setFrameIndex = (index) => {
+    const setFrameIndex = (index, announce = true) => {
       preloadRest();
       const wrapped = ((index % totalFrames) + totalFrames) % totalFrames;
       desiredFrame = wrapped;
       const progress = wrapped / (totalFrames - 1);
-      updateHud(progress);
+      updateHud(progress, announce);
       if (wrapped !== currentFrame) {
         drawFrame(wrapped);
       }
     };
 
+    const getStickyOffset = () => {
+      if (!turntableSticky) return 88;
+      const parsed = parseFloat(window.getComputedStyle(turntableSticky).top);
+      return Number.isFinite(parsed) ? parsed : 88;
+    };
+
     const updateFromScroll = () => {
       ticking = false;
-      if (reducedMotion) return;
+      if (reducedMotion || dragging) return;
 
       const rect = turntableScroll.getBoundingClientRect();
-      const stickyOffset = 88;
+      const stickyOffset = getStickyOffset();
       const scrollable = Math.max(1, turntableScroll.offsetHeight - window.innerHeight + stickyOffset);
       const scrolled = Math.max(0, Math.min(scrollable, stickyOffset - rect.top));
       const progress = scrolled / scrollable;
       const targetIndex = Math.round(progress * (totalFrames - 1));
       desiredFrame = targetIndex;
 
-      updateHud(progress);
+      updateHud(progress, false);
       if (targetIndex !== currentFrame) {
         drawFrame(targetIndex);
       }
@@ -148,12 +342,18 @@
       }
     };
 
-    if (turntableHint && reducedMotion) {
-      turntableHint.textContent = "Usa ← → per ruotare";
-    }
-
-    // Load first frame immediately, defer remaining frames until near viewport
+    updateHint();
     loadFrame(0);
+
+    const bindScrollListeners = () => {
+      window.addEventListener("scroll", requestUpdate, { passive: true });
+      window.addEventListener("resize", requestUpdate, { passive: true });
+    };
+
+    const unbindScrollListeners = () => {
+      window.removeEventListener("scroll", requestUpdate);
+      window.removeEventListener("resize", requestUpdate);
+    };
 
     if (!reducedMotion) {
       if ("IntersectionObserver" in window) {
@@ -170,25 +370,64 @@
       } else {
         preloadRest();
       }
-      window.addEventListener("scroll", requestUpdate, { passive: true });
-      window.addEventListener("resize", requestUpdate, { passive: true });
+      bindScrollListeners();
     }
+
+    if (reducedMotionMq.addEventListener) {
+      reducedMotionMq.addEventListener("change", (e) => {
+        reducedMotion = e.matches;
+        updateHint();
+        if (reducedMotion) {
+          unbindScrollListeners();
+        } else {
+          preloadRest();
+          bindScrollListeners();
+          updateFromScroll();
+        }
+      });
+    }
+
+    // Pointer / touch drag scrubbing
+    turntableCanvas.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      dragging = true;
+      dragStartX = event.clientX;
+      dragStartFrame = desiredFrame;
+      preloadRest();
+      turntableCanvas.setPointerCapture?.(event.pointerId);
+    });
+
+    turntableCanvas.addEventListener("pointermove", (event) => {
+      if (!dragging) return;
+      const dx = event.clientX - dragStartX;
+      const sensitivity = Math.max(4, turntableCanvas.clientWidth / 48);
+      const deltaFrames = Math.round(dx / sensitivity);
+      setFrameIndex(dragStartFrame + deltaFrames, false);
+    });
+
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      announceAngle(turntableAngle?.textContent || "");
+    };
+    turntableCanvas.addEventListener("pointerup", endDrag);
+    turntableCanvas.addEventListener("pointercancel", endDrag);
 
     // Keyboard rotation support
     turntableCanvas.addEventListener("keydown", (event) => {
       const step = event.shiftKey ? 6 : 2;
       if (event.key === "ArrowRight") {
         event.preventDefault();
-        setFrameIndex(desiredFrame + step);
+        setFrameIndex(desiredFrame + step, true);
       } else if (event.key === "ArrowLeft") {
         event.preventDefault();
-        setFrameIndex(desiredFrame - step);
+        setFrameIndex(desiredFrame - step, true);
       } else if (event.key === "Home") {
         event.preventDefault();
-        setFrameIndex(0);
+        setFrameIndex(0, true);
       } else if (event.key === "End") {
         event.preventDefault();
-        setFrameIndex(totalFrames - 1);
+        setFrameIndex(totalFrames - 1, true);
       }
     });
   }
@@ -196,16 +435,23 @@
   // Quick booking request -> WhatsApp or mailto
   const form = document.getElementById("bookingForm");
   const sendEmailBtn = document.getElementById("sendEmailBtn");
+  const resetBtn = document.getElementById("resetFormBtn");
   const feedback = document.getElementById("formFeedback");
 
-  const requiredFields = [
-    { key: "nome", label: "Nome" },
-    { key: "partenza", label: "Partenza" },
-    { key: "destinazione", label: "Destinazione" },
-  ];
+  const requiredKeys = ["nome", "partenza", "destinazione"];
 
-  const clearInvalid = (field) => {
-    field.removeAttribute("aria-invalid");
+  const setFieldError = (key, message) => {
+    const field = form?.[key];
+    const errEl = document.getElementById(`err-${key}`);
+    if (field) field.setAttribute("aria-invalid", "true");
+    if (errEl) errEl.textContent = message;
+  };
+
+  const clearFieldError = (key) => {
+    const field = form?.[key];
+    const errEl = document.getElementById(`err-${key}`);
+    if (field) field.removeAttribute("aria-invalid");
+    if (errEl) errEl.textContent = "";
   };
 
   const renderFeedback = (text, options = {}) => {
@@ -229,13 +475,26 @@
       const copyBtn = document.createElement("button");
       copyBtn.type = "button";
       copyBtn.className = "form-feedback-copy";
-      copyBtn.textContent = "Copia messaggio";
+      copyBtn.textContent = i18n.copyBtn;
+
       copyBtn.addEventListener("click", async () => {
         try {
+          if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
           await navigator.clipboard.writeText(options.message);
-          copyBtn.textContent = "Messaggio copiato";
+          copyBtn.textContent = i18n.copiedBtn;
         } catch {
-          copyBtn.textContent = "Copia non riuscita";
+          copyBtn.textContent = i18n.copyFailBtn;
+          let manual = feedback.querySelector(".form-feedback-manual");
+          if (!manual) {
+            manual = document.createElement("textarea");
+            manual.className = "form-feedback-manual";
+            manual.readOnly = true;
+            manual.rows = 6;
+            manual.value = options.message;
+            feedback.append(manual);
+          }
+          manual.focus();
+          manual.select();
         }
       });
 
@@ -244,66 +503,172 @@
     }
   };
 
+  const todayIso = () => {
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const dd = String(now.getDate()).padStart(2, "0");
+    return `${yyyy}-${mm}-${dd}`;
+  };
+
+  const saveDraft = () => {
+    if (!form) return;
+    try {
+      const data = {
+        nome: form.nome.value,
+        passeggeri: form.passeggeri.value,
+        mezzo: form.mezzo.value,
+        bagagli: form.bagagli.checked,
+        partenza: form.partenza.value,
+        destinazione: form.destinazione.value,
+        data: form.data.value,
+        ora: form.ora.value,
+        note: form.note.value,
+      };
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const loadDraft = () => {
+    if (!form) return;
+    try {
+      const raw = sessionStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (typeof data.nome === "string") form.nome.value = data.nome;
+      if (typeof data.passeggeri === "string") form.passeggeri.value = data.passeggeri;
+      if (typeof data.mezzo === "string") form.mezzo.value = data.mezzo;
+      if (typeof data.bagagli === "boolean") form.bagagli.checked = data.bagagli;
+      if (typeof data.partenza === "string") form.partenza.value = data.partenza;
+      if (typeof data.destinazione === "string") form.destinazione.value = data.destinazione;
+      if (typeof data.data === "string") form.data.value = data.data;
+      if (typeof data.ora === "string") form.ora.value = data.ora;
+      if (typeof data.note === "string") form.note.value = data.note;
+    } catch {
+      // ignore storage errors
+    }
+  };
+
   const buildMessage = () => {
     const missing = [];
     let firstInvalid = null;
 
-    requiredFields.forEach(({ key, label }) => {
+    requiredKeys.forEach((key) => {
       const field = form[key];
       const valid = Boolean(field && field.value.trim());
       if (!valid) {
-        field?.setAttribute("aria-invalid", "true");
-        missing.push(label);
+        setFieldError(key, i18n.fieldRequired(i18n.requiredLabels[key]));
+        missing.push(i18n.requiredLabels[key]);
         if (!firstInvalid) firstInvalid = field;
       } else {
-        clearInvalid(field);
+        clearFieldError(key);
       }
     });
 
     if (missing.length > 0) {
-      renderFeedback(`Compila i campi obbligatori: ${missing.join(", ")}.`, { error: true });
+      renderFeedback(i18n.missingSummary(missing), { error: true });
+      firstInvalid?.focus();
+      return null;
+    }
+
+    const dataVal = form.data.value;
+    const oraVal = form.ora.value;
+    const today = todayIso();
+    let dateInvalid = false;
+
+    clearFieldError("data");
+    clearFieldError("ora");
+
+    if (dataVal && dataVal < today) {
+      setFieldError("data", i18n.pastDate);
+      firstInvalid = form.data;
+      dateInvalid = true;
+    } else if (dataVal === today && oraVal) {
+      const now = new Date();
+      const curTime = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      if (oraVal < curTime) {
+        setFieldError("ora", i18n.pastTime);
+        firstInvalid = form.ora;
+        dateInvalid = true;
+      }
+    }
+
+    if (dateInvalid) {
+      renderFeedback(i18n.dateErrorSummary, { error: true });
       firstInvalid?.focus();
       return null;
     }
 
     const nome = form.nome.value.trim();
     const passeggeri = form.passeggeri.value;
+    const mezzo = form.mezzo.value;
+    const bagagli = form.bagagli.checked;
     const partenza = form.partenza.value.trim();
     const destinazione = form.destinazione.value.trim();
-    const data = form.data.value;
-    const ora = form.ora.value;
     const note = form.note.value.trim();
 
     const lines = [
-      "Richiesta trasferimento NCC Valentino",
-      `Nome: ${nome}`,
-      `Passeggeri: ${passeggeri}`,
-      `Partenza: ${partenza}`,
-      `Destinazione: ${destinazione}`,
+      i18n.msgTitle,
+      `${i18n.msgName}: ${nome}`,
+      `${i18n.msgPassengers}: ${passeggeri}`,
+      `${i18n.msgVehicle}: ${mezzo}`,
     ];
-    if (data) lines.push(`Data: ${data}`);
-    if (ora) lines.push(`Orario: ${ora}`);
-    if (note) lines.push(`Note: ${note}`);
+    if (bagagli) lines.push(`${i18n.msgLuggage}: ${i18n.msgLuggageYes}`);
+    lines.push(`${i18n.msgFrom}: ${partenza}`);
+    lines.push(`${i18n.msgTo}: ${destinazione}`);
+    if (dataVal) lines.push(`${i18n.msgDate}: ${dataVal}`);
+    if (oraVal) lines.push(`${i18n.msgTime}: ${oraVal}`);
+    if (note) lines.push(`${i18n.msgNotes}: ${note}`);
 
     return lines.join("\n");
   };
 
   if (form) {
-    const dateInput = form.data;
-    if (dateInput) {
-      const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, "0");
-      const dd = String(now.getDate()).padStart(2, "0");
-      dateInput.min = `${yyyy}-${mm}-${dd}`;
-    }
+    if (form.data) form.data.min = todayIso();
+    loadDraft();
 
-    requiredFields.forEach(({ key }) => {
-      form[key]?.addEventListener("input", (event) => {
-        if (event.target.value.trim()) {
-          clearInvalid(event.target);
+    form.querySelectorAll("input, select, textarea").forEach((el) => {
+      el.addEventListener("input", () => {
+        if (requiredKeys.includes(el.name) && el.value.trim()) clearFieldError(el.name);
+        if (el.name === "data" || el.name === "ora") {
+          clearFieldError("data");
+          clearFieldError("ora");
         }
+        saveDraft();
       });
+      el.addEventListener("change", saveDraft);
+    });
+
+    // Quick-fill route chips
+    document.querySelectorAll(".route-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const from = chip.dataset.from || "";
+        const to = chip.dataset.to || "";
+        if (form.partenza) {
+          form.partenza.value = from;
+          clearFieldError("partenza");
+        }
+        if (form.destinazione) {
+          form.destinazione.value = to;
+          clearFieldError("destinazione");
+        }
+        saveDraft();
+        form.nome?.focus();
+      });
+    });
+
+    resetBtn?.addEventListener("click", () => {
+      form.reset();
+      ["nome", "partenza", "destinazione", "data", "ora"].forEach(clearFieldError);
+      try {
+        sessionStorage.removeItem(DRAFT_KEY);
+      } catch {
+        // ignore
+      }
+      renderFeedback(i18n.draftReset);
+      form.nome?.focus();
     });
 
     form.addEventListener("submit", (event) => {
@@ -312,15 +677,12 @@
       if (!message) return;
 
       const url = `https://wa.me/393499466093?text=${encodeURIComponent(message)}`;
-      const popup = window.open(url, "_blank", "noopener,noreferrer");
-      const status = popup
-        ? "WhatsApp aperto con la richiesta precompilata. La prenotazione non è confermata finché Giovanni non risponde."
-        : "Apertura automatica bloccata dal browser. Usa il link qui sotto o copia il messaggio. La prenotazione non è confermata finché Giovanni non risponde.";
+      window.open(url, "_blank", "noopener,noreferrer");
 
-      renderFeedback(status, {
-        error: !popup,
+      renderFeedback(i18n.waReady, {
+        error: false,
         linkHref: url,
-        linkLabel: "Apri WhatsApp",
+        linkLabel: i18n.waLink,
         external: true,
         message,
       });
@@ -330,17 +692,14 @@
       const message = buildMessage();
       if (!message) return;
 
-      const subject = encodeURIComponent("Richiesta trasferimento NCC Valentino");
+      const subject = encodeURIComponent(i18n.mailSubject);
       const body = encodeURIComponent(message);
       const url = `mailto:nccvalentino@gmail.com?subject=${subject}&body=${body}`;
-      renderFeedback(
-        "Richiesta pronta per il tuo client e-mail. Se non si apre, usa il link qui sotto o copia il messaggio. La prenotazione non è confermata finché Giovanni non risponde.",
-        {
-          linkHref: url,
-          linkLabel: "Apri client e-mail",
-          message,
-        }
-      );
+      renderFeedback(i18n.mailReady, {
+        linkHref: url,
+        linkLabel: i18n.mailLink,
+        message,
+      });
       window.location.href = url;
     });
   }
