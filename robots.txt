@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: sostituire con l'URL assoluto del dominio definitivo
+# Sitemap: https://TUO-DOMINIO/sitemap.xml
