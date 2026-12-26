@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T09:44:00.000Z",
+  "title": "Design System: NCC Valentino",
+  "extensions": {
+    "colorMeta": {
+      "taxi-signal": {
+        "role": "primary",
+        "displayName": "Segnale taxi / Ambra alpina",
+        "canonical": "#e8b828",
+        "tonalRamp": [
+          "#332807",
+          "#54420a",
+          "#7a600f",
+          "#a38016",
+          "#cca11f",
+          "#e8b828",
+          "#f2cf66",
+          "#faf0cf"
+        ]
+      },
+      "taxi-signal-hover": {
+        "role": "primary",
+        "displayName": "Segnale taxi hover",
+        "canonical": "#f2c742",
+        "tonalRamp": [
+          "#382e08",
+          "#5c4b0e",
+          "#856d14",
+          "#b0901b",
+          "#d9b227",
+          "#f2c742",
+          "#f7dc84",
+          "#fcf5db"
+        ]
+      },
+      "stone-paper": {
+        "role": "neutral",
+        "displayName": "Carta pietra",
+        "canonical": "#f6f5f0",
+        "tonalRamp": [
+          "#262522",
+          "#474641",
+          "#6b6a63",
+          "#8f8e85",
+          "#b5b3a8",
+          "#d6d4ca",
+          "#ebeadf",
+          "#f6f5f0"
+        ]
+      },
+      "stone-paper-alt": {
+        "role": "neutral",
+        "displayName": "Carta pietra seconda",
+        "canonical": "#eceae2",
+        "tonalRamp": [
+          "#24231f",
+          "#45433c",
+          "#66645a",
+          "#8a877a",
+          "#aeab9d",
+          "#cfccc0",
+          "#e2dfd5",
+          "#eceae2"
+        ]
+      },
+      "pure-surface": {
+        "role": "neutral",
+        "displayName": "Superficie bianca",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#474747",
+          "#696969",
+          "#8c8c8c",
+          "#b0b0b0",
+          "#d4d4d4",
+          "#ebebeb",
+          "#ffffff"
+        ]
+      },
+      "stone-line": {
+        "role": "neutral",
+        "displayName": "Linea pietra",
+        "canonical": "#d6d3c8",
+        "tonalRamp": [
+          "#24231e",
+          "#424038",
+          "#636155",
+          "#878475",
+          "#aba898",
+          "#c7c4b7",
+          "#d6d3c8",
+          "#f0eee8"
+        ]
+      },
+      "stone-line-hover": {
+        "role": "neutral",
+        "displayName": "Linea pietra hover",
+        "canonical": "#a9a497",
+        "tonalRamp": [
+          "#21201c",
+          "#3d3b35",
+          "#5c5951",
+          "#7d796e",
+          "#9e998c",
+          "#a9a497",
+          "#cfcbc2",
+          "#edebe6"
+        ]
+      },
+      "ink-charcoal": {
+        "role": "neutral",
+        "displayName": "Inchiostro carbone",
+        "canonical": "#11161c",
+        "tonalRamp": [
+          "#11161c",
+          "#202a36",
+          "#344254",
+          "#4d6078",
+          "#6b8099",
+          "#93a5ba",
+          "#c2cddb",
+          "#e8ecf2"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Inchiostro secondario",
+        "canonical": "#47505a",
+        "tonalRamp": [
+          "#1c2024",
+          "#31373e",
+          "#47505a",
+          "#626e7b",
+          "#808d9b",
+          "#a4aeb8",
+          "#cbd2d8",
+          "#edf0f2"
+        ]
+      },
+      "night-asphalt": {
+        "role": "neutral",
+        "displayName": "Asfalto notturno",
+        "canonical": "#0e1216",
+        "tonalRamp": [
+          "#0e1216",
+          "#1c242c",
+          "#2f3c4a",
+          "#46586b",
+          "#62778c",
+          "#899cb0",
+          "#bac7d4",
+          "#e6ebf0"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Superficie notturna",
+        "canonical": "#151b22",
+        "tonalRamp": [
+          "#151b22",
+          "#242f3b",
+          "#364657",
+          "#4e6378",
+          "#6d8399",
+          "#94a6b8",
+          "#c0ccd9",
+          "#e8edf2"
+        ]
+      },
+      "night-line": {
+        "role": "neutral",
+        "displayName": "Linea notturna",
+        "canonical": "#28313b",
+        "tonalRamp": [
+          "#181d24",
+          "#28313b",
+          "#3c4a59",
+          "#54667a",
+          "#718599",
+          "#96a6b8",
+          "#c2ccd6",
+          "#e9edf2"
+        ]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Testo notturno attenuato",
+        "canonical": "#b7c0c9",
+        "tonalRamp": [
+          "#212529",
+          "#383f47",
+          "#545d66",
+          "#737e8a",
+          "#949fab",
+          "#b7c0c9",
+          "#d4dbe0",
+          "#eef1f4"
+        ]
+      },
+      "turntable-well": {
+        "role": "neutral",
+        "displayName": "Vasca turntable",
+        "canonical": "#171a1f",
+        "tonalRamp": [
+          "#171a1f",
+          "#272c36",
+          "#3b424f",
+          "#535c6e",
+          "#707a8f",
+          "#949dae",
+          "#c0c6d1",
+          "#e8eaee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display-hero": {
+        "displayName": "Display Hero",
+        "purpose": "Titolo principale h1 nella sezione hero (max-width 15ch)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Titoli h2 delle sezioni principali (max-width 20ch)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Titoli h3 delle voci servizio e colonne vantaggi."
+      },
+      "title-form": {
+        "displayName": "Title Form",
+        "purpose": "Intestazione del modulo Richiesta rapida."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Testo corrente, descrizioni servizi e vantaggi."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "Sottotitolo hero e introduzioni di sezione."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Etichette campi form, link di navigazione e pulsanti."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-sm",
+        "value": "0 2px 10px rgba(14, 18, 22, 0.06)",
+        "purpose": "Elevazione minima per .logo-plate."
+      },
+      {
+        "name": "shadow-md",
+        "value": "0 12px 32px rgba(14, 18, 22, 0.12)",
+        "purpose": "Elevazione operativa per .booking-form e .turntable-stage."
+      },
+      {
+        "name": "shadow-lightbox",
+        "value": "0 24px 64px rgba(0, 0, 0, 0.55)",
+        "purpose": "Elevazione modale per .lightbox."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Transizioni rapide (0.2s) su pulsanti, link, toggle menu e input."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "920px"
+      },
+      {
+        "name": "mobile",
+        "value": "720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "CTA primaria ad alta visibilità per chiamata diretta e invio WhatsApp.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg><span>Chiama ora</span></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 48px; padding: 0.7rem 1.35rem; border-radius: var(--radius, 8px); border: 1px solid transparent; background: var(--accent, #e8b828); color: var(--accent-ink, #11161c); font-family: var(--font-body, 'Plus Jakarta Sans', system-ui, sans-serif); font-size: 0.95rem; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: var(--accent-hover, #f2c742); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent, #e8b828); outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Light Button",
+      "kind": "button",
+      "refersTo": "button-outline-light",
+      "description": "CTA secondaria sopra fotografia hero o superfici scure.",
+      "html": "<button class=\"ds-btn-outline-light\" type=\"button\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z\"/></svg><span>Scrivi su WhatsApp</span></button>",
+      "css": ".ds-btn-outline-light { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 48px; padding: 0.7rem 1.35rem; border-radius: var(--radius, 8px); border: 1px solid rgba(246, 245, 240, 0.34); background: rgba(14, 18, 22, 0.4); color: var(--dark-ink, #f6f5f0); font-family: var(--font-body, 'Plus Jakarta Sans', system-ui, sans-serif); font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-outline-light:hover { border-color: var(--dark-ink, #f6f5f0); background: rgba(246, 245, 240, 0.1); } .ds-btn-outline-light:active { transform: translateY(1px); } .ds-btn-outline-light:focus-visible { outline: 2px solid var(--accent, #e8b828); outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Dark Button",
+      "kind": "button",
+      "refersTo": "button-outline-dark",
+      "description": "CTA secondaria su superfici chiare (invio e-mail nel modulo).",
+      "html": "<button class=\"ds-btn-outline-dark\" type=\"button\">Invia via e-mail</button>",
+      "css": ".ds-btn-outline-dark { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.7rem 1.35rem; border-radius: var(--radius, 8px); border: 1px solid var(--ink, #11161c); background: transparent; color: var(--ink, #11161c); font-family: var(--font-body, 'Plus Jakarta Sans', system-ui, sans-serif); font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-outline-dark:hover { background: var(--ink, #11161c); color: var(--bg, #f6f5f0); } .ds-btn-outline-dark:active { transform: translateY(1px); } .ds-btn-outline-dark:focus-visible { outline: 2px solid var(--accent, #e8b828); outline-offset: 3px; }"
+    },
+    {
+      "name": "Form Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Campo testo standard del modulo Richiesta rapida.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-partenza\">Partenza</label><input id=\"ds-partenza\" type=\"text\" placeholder=\"Es. Susa, Valsusa\"></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 0.4rem; font-family: var(--font-body, 'Plus Jakarta Sans', system-ui, sans-serif); } .ds-field label { font-size: 0.875rem; font-weight: 600; color: var(--ink, #11161c); } .ds-field input { width: 100%; padding: 0.7rem 0.85rem; border: 1px solid var(--line, #d6d3c8); border-radius: 6px; background: var(--bg, #f6f5f0); color: var(--ink, #11161c); font-family: inherit; font-size: 0.95rem; transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-field input:hover { border-color: #a9a497; } .ds-field input:focus { background: var(--surface, #ffffff); border-color: var(--ink, #11161c); outline: none; } .ds-field input:focus-visible { outline: 2px solid var(--accent, #e8b828); outline-offset: 2px; }"
+    },
+    {
+      "name": "Sticky Header Bar",
+      "kind": "nav",
+      "refersTo": "header-bar",
+      "description": "Barra superiore fissa con marchio, navigazione e CTA telefonica.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-brand-mark\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M5.5 10.5h13\"/><path d=\"M12 10.5v10\"/><circle cx=\"12\" cy=\"10.5\" r=\"2\"/></svg></span><span>NCC <strong>Valentino</strong></span></a><nav class=\"ds-nav\"><a href=\"#\">Servizi</a><a href=\"#\">Flotta</a><a href=\"#\">Vantaggi</a><a href=\"#\">Contatti</a></nav></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 72px; padding: 0 1.25rem; background: rgba(14, 18, 22, 0.94); border-bottom: 1px solid var(--dark-line, #28313b); color: var(--dark-ink, #f6f5f0); } .ds-brand { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; color: inherit; font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif); font-size: 1.1rem; } .ds-brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 6px; background: var(--accent, #e8b828); color: var(--accent-ink, #11161c); } .ds-nav { display: flex; gap: 1.5rem; font-family: var(--font-body, 'Plus Jakarta Sans', system-ui, sans-serif); font-size: 0.9375rem; font-weight: 500; } .ds-nav a { color: var(--dark-muted, #b7c0c9); text-decoration: none; transition: color 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav a:hover { color: var(--dark-ink, #f6f5f0); } .ds-nav a:focus-visible { outline: 2px solid var(--accent, #e8b828); outline-offset: 3px; }"
+    },
+    {
+      "name": "Turntable Progress HUD",
+      "kind": "custom",
+      "refersTo": "booking-card",
+      "description": "Indicatore tabellare 0°–360° e barra di scorrimento sotto il van Hyundai Staria.",
+      "html": "<div class=\"ds-hud\"><span class=\"ds-hud-angle\">120° · Lato guida</span><div class=\"ds-hud-track\"><span class=\"ds-hud-progress\"></span></div><span class=\"ds-hud-hint\">Scorri per ruotare a 360°</span></div>",
+      "css": ".ds-hud { display: flex; align-items: center; gap: 1.25rem; font-family: var(--font-body, 'Plus Jakarta Sans', system-ui, sans-serif); font-size: 0.875rem; color: var(--ink-muted, #47505a); font-variant-numeric: tabular-nums; } .ds-hud-angle { font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif); font-weight: 600; color: var(--ink, #11161c); min-width: 13.5ch; white-space: nowrap; } .ds-hud-track { flex: 1; height: 3px; border-radius: 999px; background: var(--line, #d6d3c8); overflow: hidden; } .ds-hud-progress { display: block; width: 100%; height: 100%; background: var(--accent, #e8b828); transform-origin: left center; transform: scaleX(0.33); } .ds-hud-hint { white-space: nowrap; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night Transfer Board",
+    "overview": "Un tabellone di partenza alpino ad alto contrasto: fondo asfalto notturno per orientamento immediato, ampie bande in carta pietra per lettura rilassata e un unico accento ambra/giallo taxi riservato alle azioni e ai segnali di stato. L'interfaccia si ispira alla segnaletica stradale di montagna e ai tabelloni aeroportuali: nessun ornamento superfluo, numeri tabellari dove conta la precisione (orari, telefono, gradi del turntable) e gerarchia tipografica netta.\n\nLe superfici lavorano per alternanza cromatica netta tra bande scure e chiare, riducendo l'uso di cornici e ombre al minimo indispensabile. L'unica densità elevata è riservata al modulo di richiesta rapida e alla vista a 360° del van Hyundai Staria; tutto il resto respira con ampio spazio negativo e righe divisorie da 1px. Sono esclusi gradienti decorativi, card affollate e micro-badge ridondanti.",
+    "keyCharacteristics": [
+      "Alternanza ritmica tra Asfalto notturno (#0e1216) e Carta pietra (#f6f5f0 / #eceae2).",
+      "Un solo accento segnaletico ad alta visibilità (#e8b828), usato con parsimonia su CTA primarie, focus ring, indicatori di stato e titoli su fondo scuro.",
+      "Coppia tipografica geometrica/umanista: Space Grotesk per titoli e dati chiave, Plus Jakarta Sans per testi, form e controlli.",
+      "Numeri tabellari (tabular-nums) su pulsanti telefonici, fatti hero, dettagli contatto e HUD del turntable 360°.",
+      "Superfici piatte con ombre riservate solo agli elementi operativi focali (form di prenotazione, stage 360° e targa logo)."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Il giallo #e8b828 non si usa mai come sfondo di intere sezioni né come testo corrente su carta chiara: compare solo su CTA primarie, indicatori puntiformi, focus ring, progress bar, underline spesse (2px) e titoli h3 su asfalto notturno.",
+        "section": "colors"
+      },
+      {
+        "name": "The High-Contrast Band Rule",
+        "body": "Ogni sezione adiacente alterna polarità o tono (Hero scuro -> Servizi carta pietra -> Flotta carta pietra seconda -> Vantaggi asfalto notturno -> Contatti carta pietra -> Footer asfalto notturno) senza bisogno di separatori decorativi.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Precision Rule",
+        "body": "Applicare sempre font-variant-numeric: tabular-nums a pulsanti contenenti numeri di telefono, hero-facts, contact-details e turntable-hud per evitare salti orizzontali.",
+        "section": "typography"
+      },
+      {
+        "name": "The Earned Shadow Rule",
+        "body": "Liste servizi, colonne vantaggi, riepilogo flotta e barra copertura restano piatti con soli bordi 1px o sfondi tonali; l'ombra media è riservata al modulo operativo di contatto e allo stage interattivo 360°.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do mantenere l'alternanza cromatica tra #0e1216 (Asfalto notturno) e #f6f5f0 / #eceae2 (Carta pietra) per scandire le sezioni.",
+      "Do riservare #e8b828 esclusivamente a CTA primarie, indicatori, underline 2px, focus ring e titoli su fondo scuro.",
+      "Do usare Space Grotesk per tutti i titoli (h1-h3), valori chiave e gradi del turntable, e Plus Jakarta Sans per testi e form.",
+      "Do applicare font-variant-numeric: tabular-nums a telefoni, orari, gradi e dati numerici affiancati.",
+      "Do rispettare prefers-reduced-motion: reduce disattivando lo scroll-lock del turntable e azzerando la durata delle transizioni."
+    ],
+    "donts": [
+      "Don't applicare ombre a righe servizi, colonne vantaggi o card secondarie; l'elevazione resta riservata a .booking-form, .turntable-stage, .logo-plate e .lightbox.",
+      "Don't introdurre un secondo colore d'accento accanto a #e8b828.",
+      "Don't usare #e8b828 come colore di testo corrente su sfondi chiari (#f6f5f0, #eceae2, #ffffff) per insufficiente contrasto.",
+      "Don't aggiungere gradienti decorativi, card ridondanti o angoli arrotondati superiori a 8px sui contenitori (i soli elementi 999px/50% sono la barra di progresso e i pallini di copertura)."
+    ]
+  }
+}

@@ -46,7 +46,8 @@
       "closes": "23:59"
     },
     "sameAs": [
-      "https://www.facebook.com/profile.php?id=100010282757807"
+      "https://www.facebook.com/profile.php?id=100010282757807",
+      "https://www.google.com/maps/place/Taxi+-+NccValentino/data=!4m7!3m6!1s0x478848e23ac8fb8d:0x740de7c63abb2a4d!8m2!3d41.29085!4d12.71216!16s%2Fg%2F11c2j106qr!19sChIJjfvIOuJIiEcRTSq7OsbnDXQ"
     ],
     "contactPoint": [
       {
@@ -86,6 +87,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Salta al contenuto principale</a>
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="NCC Valentino home">
@@ -108,7 +110,7 @@
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-primary btn-sm" href="tel:+393499466093">
+        <a class="btn btn-primary btn-sm" href="tel:+393499466093" aria-label="Chiama 349 946 6093">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
           </svg>
@@ -122,7 +124,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-media">
         <img src="assets/hero-fog.jpg" alt="Van Hyundai Staria di NCC Valentino in servizio serale" width="1344" height="648" fetchpriority="high" decoding="async">
@@ -132,7 +134,7 @@
       <div class="container hero-content">
         <h1 id="hero-title">Servizio taxi e NCC in Valsusa e in tutta Italia.</h1>
         <p class="hero-lead">
-          Giovanni Valentino accompagna privati e aziende 24 ore su 24 con van da 8 posti e autovettura da 4 posti. Trasferimenti concordati in ogni dettaglio, dalla Val di Susa fino a qualsiasi destinazione nazionale o internazionale.
+          Giovanni Valentino accompagna privati e aziende 24 ore su 24 con van da 8 posti e autovettura da 4 posti. Trasferimenti da Valsusa e Sestriere per Torino Caselle, Milano Malpensa e qualsiasi destinazione nazionale o internazionale.
         </p>
 
         <div class="hero-actions">
@@ -142,11 +144,12 @@
             </svg>
             <span>Chiama ora</span>
           </a>
-          <a class="btn btn-outline-light" href="https://wa.me/393499466093?text=Buongiorno%2C%20vorrei%20informazioni%20per%20un%20trasferimento%20NCC." target="_blank" rel="noopener">
+          <a class="btn btn-outline-light" href="https://wa.me/393499466093?text=Buongiorno%2C%20vorrei%20informazioni%20per%20un%20trasferimento%20NCC." target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
             </svg>
             <span>Scrivi su WhatsApp</span>
+            <span class="sr-only"> (si apre in una nuova scheda)</span>
           </a>
         </div>
 
@@ -162,11 +165,12 @@
           <div>
             <dt>Google Maps</dt>
             <dd>
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=Sestriere,+TO,+Italia" target="_blank" rel="noopener" class="rating-link">
+              <a href="https://www.google.com/maps/place/Taxi+-+NccValentino/data=!4m7!3m6!1s0x478848e23ac8fb8d:0x740de7c63abb2a4d!8m2!3d41.29085!4d12.71216!16s%2Fg%2F11c2j106qr!19sChIJjfvIOuJIiEcRTSq7OsbnDXQ" target="_blank" rel="noopener noreferrer" class="rating-link">
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
                   <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                 </svg>
                 <span>5,0 · 7 recensioni</span>
+                <span class="sr-only"> su Google Maps (si apre in una nuova scheda)</span>
               </a>
             </dd>
           </div>
@@ -199,7 +203,7 @@
             </span>
             <div>
               <h3>Trasferimenti aeroportuali</h3>
-              <p>Collegamenti puntuali da e per i principali aeroporti italiani, con spazio adeguato per bagagli voluminosi e gruppi fino a 8 passeggeri.</p>
+              <p>Collegamenti puntuali da e per Torino Caselle, Milano Malpensa e i principali aeroporti italiani, con spazio per bagagli voluminosi, sci e gruppi fino a 8 passeggeri.</p>
             </div>
           </li>
 
@@ -268,8 +272,9 @@
                 id="turntableCanvas"
                 width="1024"
                 height="576"
+                tabindex="0"
                 role="img"
-                aria-label="Vista a 360 gradi del van Hyundai Staria 8 posti di NCC Valentino: scorri verso il basso per ruotare il veicolo."
+                aria-label="Vista a 360 gradi del van Hyundai Staria 8 posti di NCC Valentino: scorri la pagina o usa i tasti freccia sinistra e destra per ruotare il veicolo."
               ></canvas>
               <noscript>
                 <img src="assets/turntable/frame-001.webp" alt="Van Hyundai Staria 8 posti di NCC Valentino, vista frontale">
@@ -281,7 +286,7 @@
               <div class="turntable-track" aria-hidden="true">
                 <span class="turntable-progress" id="turntableProgress"></span>
               </div>
-              <span class="turntable-hint">Scorri per ruotare a 360°</span>
+              <span class="turntable-hint" id="turntableHint">Scorri per ruotare a 360°</span>
             </div>
           </div>
         </div>
@@ -289,9 +294,9 @@
         <div class="coverage-bar" aria-label="Aree coperte">
           <span class="coverage-label">Copertura operativa</span>
           <ul class="coverage-list">
-            <li>Valsusa</li>
+            <li>Valsusa e Sestriere</li>
             <li>Val Sangone</li>
-            <li>Provincia di Torino</li>
+            <li>Torino Caselle e Milano Malpensa</li>
             <li>Tutto il territorio nazionale</li>
             <li>Trasferimenti internazionali</li>
           </ul>
@@ -353,21 +358,21 @@
             <div>
               <dt>Online</dt>
               <dd class="social-links">
-                <a href="https://www.google.com/maps/search/?api=1&amp;query=Sestriere,+TO,+Italia" target="_blank" rel="noopener">Google Maps (5,0)</a>
-                <a href="https://www.facebook.com/profile.php?id=100010282757807" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://www.google.com/maps/place/Taxi+-+NccValentino/data=!4m7!3m6!1s0x478848e23ac8fb8d:0x740de7c63abb2a4d!8m2!3d41.29085!4d12.71216!16s%2Fg%2F11c2j106qr!19sChIJjfvIOuJIiEcRTSq7OsbnDXQ" target="_blank" rel="noopener noreferrer">Google Maps (5,0)<span class="sr-only"> (si apre in una nuova scheda)</span></a>
+                <a href="https://www.facebook.com/profile.php?id=100010282757807" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (si apre in una nuova scheda)</span></a>
               </dd>
             </div>
           </dl>
         </div>
 
-        <form class="booking-form" id="bookingForm" aria-label="Richiesta informazioni o prenotazione">
+        <form class="booking-form" id="bookingForm" aria-label="Richiesta informazioni o prenotazione" novalidate>
           <h3>Richiesta rapida</h3>
           <p class="form-note">Compila i dettagli del viaggio: apriremo il messaggio già pronto su WhatsApp o nella tua e-mail.</p>
 
           <div class="field-row">
             <div class="field">
               <label for="nome">Nome</label>
-              <input type="text" id="nome" name="nome" placeholder="Es. Marco Rossi" required>
+              <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Es. Marco Rossi" required>
             </div>
             <div class="field">
               <label for="passeggeri">Passeggeri</label>
