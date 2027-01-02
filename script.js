@@ -187,6 +187,8 @@
     let dragging = false;
     let dragStartX = 0;
     let dragStartFrame = 0;
+    let manualOverride = false;
+    let lastScrollY = window.scrollY;
 
     const labelForDegrees = (deg) => {
       const normalized = ((deg % 360) + 360) % 360;
@@ -311,6 +313,10 @@
       }
     };
 
+    const isStickyMode = () =>
+      Boolean(turntableSticky) &&
+      window.getComputedStyle(turntableSticky).position === "sticky";
+
     const getStickyOffset = () => {
       if (!turntableSticky) return 88;
       const parsed = parseFloat(window.getComputedStyle(turntableSticky).top);
@@ -321,11 +327,26 @@
       ticking = false;
       if (reducedMotion || dragging) return;
 
+      const currentScrollY = window.scrollY;
+      if (manualOverride && Math.abs(currentScrollY - lastScrollY) < 8) {
+        return;
+      }
+      manualOverride = false;
+      lastScrollY = currentScrollY;
+
       const rect = turntableScroll.getBoundingClientRect();
-      const stickyOffset = getStickyOffset();
-      const scrollable = Math.max(1, turntableScroll.offsetHeight - window.innerHeight + stickyOffset);
-      const scrolled = Math.max(0, Math.min(scrollable, stickyOffset - rect.top));
-      const progress = scrolled / scrollable;
+      let progress;
+      if (isStickyMode()) {
+        const stickyOffset = getStickyOffset();
+        const scrollable = Math.max(1, turntableScroll.offsetHeight - window.innerHeight + stickyOffset);
+        const scrolled = Math.max(0, Math.min(scrollable, stickyOffset - rect.top));
+        progress = scrolled / scrollable;
+      } else {
+        const startY = window.innerHeight * 0.85;
+        const endY = Math.min(72, window.innerHeight * 0.12) - rect.height * 0.25;
+        const travel = Math.max(1, startY - endY);
+        progress = Math.max(0, Math.min(1, (startY - rect.top) / travel));
+      }
       const targetIndex = Math.round(progress * (totalFrames - 1));
       desiredFrame = targetIndex;
 
@@ -391,6 +412,8 @@
     turntableCanvas.addEventListener("pointerdown", (event) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
       dragging = true;
+      manualOverride = true;
+      lastScrollY = window.scrollY;
       dragStartX = event.clientX;
       dragStartFrame = desiredFrame;
       preloadRest();
@@ -418,15 +441,23 @@
       const step = event.shiftKey ? 6 : 2;
       if (event.key === "ArrowRight") {
         event.preventDefault();
+        manualOverride = true;
+        lastScrollY = window.scrollY;
         setFrameIndex(desiredFrame + step, true);
       } else if (event.key === "ArrowLeft") {
         event.preventDefault();
+        manualOverride = true;
+        lastScrollY = window.scrollY;
         setFrameIndex(desiredFrame - step, true);
       } else if (event.key === "Home") {
         event.preventDefault();
+        manualOverride = true;
+        lastScrollY = window.scrollY;
         setFrameIndex(0, true);
       } else if (event.key === "End") {
         event.preventDefault();
+        manualOverride = true;
+        lastScrollY = window.scrollY;
         setFrameIndex(totalFrames - 1, true);
       }
     });

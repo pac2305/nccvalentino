@@ -1141,6 +1141,17 @@ p {
   }
 }
 
+@media (max-width: 920px) and (orientation: portrait) {
+  .turntable-scroll {
+    height: auto;
+  }
+
+  .turntable-sticky {
+    position: static;
+    top: auto;
+  }
+}
+
 @media (max-width: 720px) {
   body {
     padding-bottom: 68px;
@@ -1221,11 +1232,16 @@ p {
   }
 
   .turntable-scroll {
-    height: 135vh;
+    height: auto;
   }
 
   .turntable-sticky {
-    top: 84px;
+    position: static;
+    top: auto;
+  }
+
+  .fleet-gallery {
+    margin-top: 1.25rem;
   }
 
   .turntable-hud {
