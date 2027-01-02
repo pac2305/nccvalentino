@@ -161,6 +161,8 @@
   }
 
   // 360° scroll & drag vehicle turntable
+  const fleetShowcase = document.getElementById("fleetShowcase");
+  const fleetShowcaseSticky = fleetShowcase?.querySelector(".fleet-showcase-sticky");
   const turntableScroll = document.getElementById("turntableScroll");
   const turntableSticky = turntableScroll?.querySelector(".turntable-sticky");
   const turntableCanvas = document.getElementById("turntableCanvas");
@@ -313,14 +315,13 @@
       }
     };
 
-    const isStickyMode = () =>
-      Boolean(turntableSticky) &&
-      window.getComputedStyle(turntableSticky).position === "sticky";
+    const isStickyEl = (el) =>
+      Boolean(el) && window.getComputedStyle(el).position === "sticky";
 
-    const getStickyOffset = () => {
-      if (!turntableSticky) return 88;
-      const parsed = parseFloat(window.getComputedStyle(turntableSticky).top);
-      return Number.isFinite(parsed) ? parsed : 88;
+    const getStickyOffset = (el, fallback = 88) => {
+      if (!el) return fallback;
+      const parsed = parseFloat(window.getComputedStyle(el).top);
+      return Number.isFinite(parsed) ? parsed : fallback;
     };
 
     const updateFromScroll = () => {
@@ -334,14 +335,21 @@
       manualOverride = false;
       lastScrollY = currentScrollY;
 
-      const rect = turntableScroll.getBoundingClientRect();
       let progress;
-      if (isStickyMode()) {
-        const stickyOffset = getStickyOffset();
+      if (isStickyEl(turntableSticky)) {
+        const rect = turntableScroll.getBoundingClientRect();
+        const stickyOffset = getStickyOffset(turntableSticky, 88);
         const scrollable = Math.max(1, turntableScroll.offsetHeight - window.innerHeight + stickyOffset);
         const scrolled = Math.max(0, Math.min(scrollable, stickyOffset - rect.top));
         progress = scrolled / scrollable;
+      } else if (isStickyEl(fleetShowcaseSticky) && fleetShowcase) {
+        const rect = fleetShowcase.getBoundingClientRect();
+        const stickyOffset = getStickyOffset(fleetShowcaseSticky, 200);
+        const scrollable = Math.max(1, fleetShowcase.offsetHeight - fleetShowcaseSticky.offsetHeight);
+        const scrolled = Math.max(0, Math.min(scrollable, stickyOffset - rect.top));
+        progress = scrolled / scrollable;
       } else {
+        const rect = turntableScroll.getBoundingClientRect();
         const startY = window.innerHeight * 0.85;
         const endY = Math.min(72, window.innerHeight * 0.12) - rect.height * 0.25;
         const travel = Math.max(1, startY - endY);

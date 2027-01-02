@@ -280,46 +280,50 @@
           </a>
         </div>
 
-        <div class="turntable-scroll" id="turntableScroll">
-          <div class="turntable-sticky">
-            <div class="turntable-stage">
-              <canvas
-                id="turntableCanvas"
-                width="1024"
-                height="576"
-                tabindex="0"
-                role="img"
-                aria-label="Vista a 360 gradi del van Hyundai Staria 8 posti di NCC Valentino: scorri, trascina orizzontalmente o usa i tasti freccia sinistra e destra per ruotare il veicolo."
-              ></canvas>
-              <noscript>
-                <img src="assets/turntable/frame-001.webp" alt="Van Hyundai Staria 8 posti di NCC Valentino, vista frontale">
-              </noscript>
+        <div class="fleet-showcase" id="fleetShowcase">
+          <div class="fleet-showcase-sticky">
+            <div class="turntable-scroll" id="turntableScroll">
+              <div class="turntable-sticky">
+                <div class="turntable-stage">
+                  <canvas
+                    id="turntableCanvas"
+                    width="1024"
+                    height="576"
+                    tabindex="0"
+                    role="img"
+                    aria-label="Vista a 360 gradi del van Hyundai Staria 8 posti di NCC Valentino: scorri, trascina orizzontalmente o usa i tasti freccia sinistra e destra per ruotare il veicolo."
+                  ></canvas>
+                  <noscript>
+                    <img src="assets/turntable/frame-001.webp" alt="Van Hyundai Staria 8 posti di NCC Valentino, vista frontale">
+                  </noscript>
+                </div>
+
+                <div class="turntable-hud">
+                  <span class="turntable-angle" id="turntableAngle">0° · Fronte</span>
+                  <div class="turntable-track" aria-hidden="true">
+                    <span class="turntable-progress" id="turntableProgress"></span>
+                  </div>
+                  <span class="turntable-hint" id="turntableHint">Scorri o trascina per ruotare a 360°</span>
+                  <span class="sr-only" id="turntableLive" aria-live="polite"></span>
+                </div>
+              </div>
             </div>
 
-            <div class="turntable-hud">
-              <span class="turntable-angle" id="turntableAngle">0° · Fronte</span>
-              <div class="turntable-track" aria-hidden="true">
-                <span class="turntable-progress" id="turntableProgress"></span>
-              </div>
-              <span class="turntable-hint" id="turntableHint">Scorri o trascina per ruotare a 360°</span>
-              <span class="sr-only" id="turntableLive" aria-live="polite"></span>
+            <div class="fleet-gallery" aria-label="Foto esterne del van Hyundai Staria">
+              <figure class="fleet-photo">
+                <img src="assets/gallery-02.jpg" alt="Hyundai Staria 8 posti di NCC Valentino in servizio serale" width="900" height="506" loading="lazy">
+                <figcaption>Hyundai Staria 8 posti · Servizio serale</figcaption>
+              </figure>
+              <figure class="fleet-photo">
+                <img src="assets/gallery-03.jpg" alt="Vista posteriore tre quarti del van Hyundai Staria" width="900" height="506" loading="lazy">
+                <figcaption>Accesso ampio · Gruppi e bagagli</figcaption>
+              </figure>
+              <figure class="fleet-photo">
+                <img src="assets/gallery-04.jpg" alt="Vista laterale del van Hyundai Staria 8 posti" width="900" height="506" loading="lazy">
+                <figcaption>Passo lungo · Comfort su lunghe tratte</figcaption>
+              </figure>
             </div>
           </div>
-        </div>
-
-        <div class="fleet-gallery" aria-label="Foto esterne del van Hyundai Staria">
-          <figure class="fleet-photo">
-            <img src="assets/gallery-02.jpg" alt="Hyundai Staria 8 posti di NCC Valentino in servizio serale" width="900" height="506" loading="lazy">
-            <figcaption>Hyundai Staria 8 posti · Servizio serale</figcaption>
-          </figure>
-          <figure class="fleet-photo">
-            <img src="assets/gallery-03.jpg" alt="Vista posteriore tre quarti del van Hyundai Staria" width="900" height="506" loading="lazy">
-            <figcaption>Accesso ampio · Gruppi e bagagli</figcaption>
-          </figure>
-          <figure class="fleet-photo">
-            <img src="assets/gallery-04.jpg" alt="Vista laterale del van Hyundai Staria 8 posti" width="900" height="506" loading="lazy">
-            <figcaption>Passo lungo · Comfort su lunghe tratte</figcaption>
-          </figure>
         </div>
 
         <div class="coverage-bar" aria-label="Aree coperte">

@@ -220,46 +220,50 @@
           </a>
         </div>
 
-        <div class="turntable-scroll" id="turntableScroll">
-          <div class="turntable-sticky">
-            <div class="turntable-stage">
-              <canvas
-                id="turntableCanvas"
-                width="1024"
-                height="576"
-                tabindex="0"
-                role="img"
-                aria-label="360-degree view of the NCC Valentino Hyundai Staria 8-seat van: scroll, drag horizontally, or use left and right arrow keys to rotate."
-              ></canvas>
-              <noscript>
-                <img src="../assets/turntable/frame-001.webp" alt="NCC Valentino Hyundai Staria 8-seat van, front view">
-              </noscript>
+        <div class="fleet-showcase" id="fleetShowcase">
+          <div class="fleet-showcase-sticky">
+            <div class="turntable-scroll" id="turntableScroll">
+              <div class="turntable-sticky">
+                <div class="turntable-stage">
+                  <canvas
+                    id="turntableCanvas"
+                    width="1024"
+                    height="576"
+                    tabindex="0"
+                    role="img"
+                    aria-label="360-degree view of the NCC Valentino Hyundai Staria 8-seat van: scroll, drag horizontally, or use left and right arrow keys to rotate."
+                  ></canvas>
+                  <noscript>
+                    <img src="../assets/turntable/frame-001.webp" alt="NCC Valentino Hyundai Staria 8-seat van, front view">
+                  </noscript>
+                </div>
+
+                <div class="turntable-hud">
+                  <span class="turntable-angle" id="turntableAngle">0° · Front</span>
+                  <div class="turntable-track" aria-hidden="true">
+                    <span class="turntable-progress" id="turntableProgress"></span>
+                  </div>
+                  <span class="turntable-hint" id="turntableHint">Scroll or drag to rotate 360°</span>
+                  <span class="sr-only" id="turntableLive" aria-live="polite"></span>
+                </div>
+              </div>
             </div>
 
-            <div class="turntable-hud">
-              <span class="turntable-angle" id="turntableAngle">0° · Front</span>
-              <div class="turntable-track" aria-hidden="true">
-                <span class="turntable-progress" id="turntableProgress"></span>
-              </div>
-              <span class="turntable-hint" id="turntableHint">Scroll or drag to rotate 360°</span>
-              <span class="sr-only" id="turntableLive" aria-live="polite"></span>
+            <div class="fleet-gallery" aria-label="Exterior photos of the Hyundai Staria van">
+              <figure class="fleet-photo">
+                <img src="../assets/gallery-02.jpg" alt="NCC Valentino Hyundai Staria 8-seat van in evening service" width="900" height="506" loading="lazy">
+                <figcaption>Hyundai Staria 8-seat · Evening service</figcaption>
+              </figure>
+              <figure class="fleet-photo">
+                <img src="../assets/gallery-03.jpg" alt="Rear three-quarter view of the Hyundai Staria van" width="900" height="506" loading="lazy">
+                <figcaption>Wide access · Groups &amp; luggage</figcaption>
+              </figure>
+              <figure class="fleet-photo">
+                <img src="../assets/gallery-04.jpg" alt="Side profile of the Hyundai Staria 8-seat van" width="900" height="506" loading="lazy">
+                <figcaption>Long wheelbase · Highway comfort</figcaption>
+              </figure>
             </div>
           </div>
-        </div>
-
-        <div class="fleet-gallery" aria-label="Exterior photos of the Hyundai Staria van">
-          <figure class="fleet-photo">
-            <img src="../assets/gallery-02.jpg" alt="NCC Valentino Hyundai Staria 8-seat van in evening service" width="900" height="506" loading="lazy">
-            <figcaption>Hyundai Staria 8-seat · Evening service</figcaption>
-          </figure>
-          <figure class="fleet-photo">
-            <img src="../assets/gallery-03.jpg" alt="Rear three-quarter view of the Hyundai Staria van" width="900" height="506" loading="lazy">
-            <figcaption>Wide access · Groups &amp; luggage</figcaption>
-          </figure>
-          <figure class="fleet-photo">
-            <img src="../assets/gallery-04.jpg" alt="Side profile of the Hyundai Staria 8-seat van" width="900" height="506" loading="lazy">
-            <figcaption>Long wheelbase · Highway comfort</figcaption>
-          </figure>
         </div>
 
         <div class="coverage-bar" aria-label="Areas covered">

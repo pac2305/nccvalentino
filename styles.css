@@ -1142,6 +1142,21 @@ p {
 }
 
 @media (max-width: 920px) and (orientation: portrait) {
+  .fleet-showcase {
+    position: relative;
+  }
+
+  .fleet-showcase::after {
+    content: "";
+    display: block;
+    height: clamp(340px, 55svh, 480px);
+  }
+
+  .fleet-showcase-sticky {
+    position: sticky;
+    top: clamp(88px, calc(50svh - 260px), 240px);
+  }
+
   .turntable-scroll {
     height: auto;
   }
@@ -1231,6 +1246,21 @@ p {
       linear-gradient(180deg, rgba(14, 18, 22, 0.86) 0%, rgba(14, 18, 22, 0.78) 55%, rgba(14, 18, 22, 0.95) 100%);
   }
 
+  .fleet-showcase {
+    position: relative;
+  }
+
+  .fleet-showcase::after {
+    content: "";
+    display: block;
+    height: clamp(340px, 55svh, 480px);
+  }
+
+  .fleet-showcase-sticky {
+    position: sticky;
+    top: clamp(84px, calc(50svh - 180px), 240px);
+  }
+
   .turntable-scroll {
     height: auto;
   }
@@ -1290,6 +1320,13 @@ p {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .fleet-showcase::after {
+    content: none;
+  }
+  .fleet-showcase-sticky {
+    position: static;
+    top: auto;
   }
   .turntable-scroll {
     height: auto;
